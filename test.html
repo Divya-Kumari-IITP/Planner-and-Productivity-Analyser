@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Planner Backend Testing</title>
+</head>
+<body>
+
+    <h2>Planner and Productivity Analyzer</h2>
+    <h3>Backend Testing</h3>
+
+    <button onclick="testAddTask()">Add Task</button>
+    <button onclick="showTasks()">Show Tasks</button>
+    <button onclick="testEditTask()">Edit Task</button>
+    <button onclick="testDeleteTask()">Delete Task</button>
+
+    <p id="result">The testing result will be shown here.</p>
+
+    <script src="storage.js"></script>
+    <script src="taskManager.js"></script>
+
+    <script>
+        let testTaskId = null;
+
+        function testAddTask() {
+            const success = addTask({
+                title: "Complete Project",
+                description: "Backend testing",
+                priority: "High"
+            });
+
+            if (success) {
+                const tasks = getTasks();
+                testTaskId = tasks[tasks.length - 1].id;
+            }
+
+            document.getElementById("result").innerText =
+                success ? "Add Task: Passed" : "Add Task: Failed";
+        }
+
+        function showTasks() {
+            document.getElementById("result").innerText =
+                JSON.stringify(getTasks(), null, 2);
+        }
+
+        function testEditTask() {
+            if (testTaskId === null) {
+                document.getElementById("result").innerText =
+                    "First add a task.";
+                return;
+            }
+
+            const success = editTask(testTaskId, {
+                title: "Updated Project Task"
+            });
+
+            document.getElementById("result").innerText =
+                success ? "Edit Task: Passed" : "Edit Task: Failed";
+        }
+
+        function testDeleteTask() {
+            if (testTaskId === null) {
+                document.getElementById("result").innerText =
+                    "First add a task.";
+                return;
+            }
+
+            const success = removeTask(testTaskId);
+            testTaskId = null;
+
+            document.getElementById("result").innerText =
+                success ? "Delete Task: Passed" : "Delete Task: Failed";
+        }
+    </script>
+
+</body>
+</html>
